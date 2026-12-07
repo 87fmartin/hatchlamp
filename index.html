@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Lock the page down: it may run only the code written in this file, and may not load
+     or send anything over the network. It needs no network at all; it only uses Bluetooth. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17131f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317131f'/%3E%3Cpath d='M9 24V14a7 7 0 0 1 14 0v10z' fill='%23ffbe82'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Hatch Remote</title>
+<!--
+  Hatch Remote, direct edition.
+
+  This page talks straight to an original (Bluetooth) Hatch Rest using Web Bluetooth.
+  There is no server: host this one file anywhere that serves HTTPS, then open it in
+  Bluefy on an iPhone or iPad, or in Chrome or Edge on a computer or Android phone.
+
+  The Bluetooth protocol comes from open-source projects:
+  https://github.com/kjoconnor/pyhatchbabyrest and https://github.com/dgreif/homebridge-hatch-baby-rest
+  for the remote, and https://github.com/FutureGUIs/hatch-rest-ble and
+  https://github.com/SiloCityLabs/hatch-rest-gen1 for the routines stored on the lamp.
+-->
+<style>
+  :root {
+    --night: #17131f;
+    --panel: #221c2e;
+    --line: #3a3050;
+    --ink: #efe8f5;
+    --quiet: #a195b5;
+    --alert: #f2b65a;
+    --c: rgb(255, 190, 130);
+    --b: 0;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--ink);
+    font: 1rem/1.45 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main {
+    max-width: 26rem;
+    margin: 0 auto;
+    padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(2.5rem + env(safe-area-inset-bottom));
+  }
+  h1 { font-size: 1.3rem; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 1.05rem; font-weight: 650; margin: 0 0 0.85rem; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .top { text-align: center; }
+  #status { margin: 0.2rem 0 0; color: var(--quiet); min-height: 1.45em; }
+  .trouble { color: var(--alert); margin: 0.6rem 0 0; }
+  .trouble:empty { display: none; }
+  .connect { display: grid; justify-items: center; gap: 0.3rem; margin-top: 1.1rem; }
+  .primary {
+    display: inline-block; padding: 0.75rem 1.3rem; border-radius: 1rem; border: 0;
+    background: var(--ink); color: var(--night); font-weight: 650; text-decoration: none;
+  }
+  .textlink { padding: 0.6rem; border: 0; background: none; color: var(--quiet); text-decoration: underline; }
+  #unsupported p { color: var(--quiet); margin: 0.8rem 0 1rem; }
+
+  /* The lamp is the power button, and shows what the real lamp is doing. */
+  #controls[inert] { opacity: 0.4; }
+  #lamp {
+    display: block; margin: 2.2rem auto 0.4rem; padding: 0; border: 0; background: none;
+    width: 9.5rem; border-radius: 4.75rem 4.75rem 1.4rem 1.4rem;
+  }
+  .dome {
+    display: block; height: 11.5rem;
+    border-radius: 4.75rem 4.75rem 0.5rem 0.5rem;
+    background: #2c2439;
+    background:
+      radial-gradient(120% 90% at 50% 30%,
+        color-mix(in srgb, white calc(var(--b) * 45%), transparent) 0%, transparent 60%),
+      color-mix(in srgb, var(--c) calc(18% + var(--b) * 82%), #2c2439);
+    box-shadow:
+      0 0 calc(var(--b) * 5.5rem) calc(var(--b) * 1.2rem) color-mix(in srgb, var(--c) 50%, transparent),
+      inset 0 -1.2rem 2rem rgba(23, 19, 31, 0.28);
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .rainbow .dome {
+    background:
+      radial-gradient(120% 90% at 50% 30%, rgba(255,255,255,0.35) 0%, transparent 60%),
+      linear-gradient(165deg, #ff6464, #ffb450 22%, #f2e25a 40%, #62d985 58%, #56a9ff 78%, #a276ff);
+    opacity: calc(0.25 + var(--b) * 0.75);
+    box-shadow: 0 0 calc(var(--b) * 5.5rem) calc(var(--b) * 1rem) rgba(255, 255, 255, 0.28);
+  }
+  .foot {
+    display: block; height: 1.5rem; margin-top: 0.2rem;
+    border-radius: 0.4rem 0.4rem 1.4rem 1.4rem; background: #2c2439; border-top: 2px solid var(--line);
+  }
+  #powerHint { text-align: center; margin: 0.9rem 0 0; color: var(--quiet); }
+
+  section { margin-top: 2.4rem; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.7rem; }
+  .swatch {
+    aspect-ratio: 1; width: 100%; border-radius: 50%; border: 0; padding: 0;
+    background: var(--sw); box-shadow: 0 0 0 2px var(--night), 0 0 0 3.5px transparent;
+  }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--night), 0 0 0 4.5px var(--ink); }
+  .swatch.custom { position: relative; overflow: hidden; background: conic-gradient(#ff6464, #f2e25a, #62d985, #56a9ff, #a276ff, #ff6464); }
+  .swatch.custom::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; background: var(--night); }
+  .swatch.custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .swatch.custom:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .slider { display: block; margin-top: 1.3rem; }
+  .slider span { display: flex; justify-content: space-between; color: var(--quiet); }
+  .slider output { color: var(--ink); font-variant-numeric: tabular-nums; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 999px; background: var(--line); }
+  input[type="range"]::-moz-range-track { height: 0.5rem; border-radius: 999px; background: var(--line); }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.625rem;
+    border-radius: 50%; background: var(--ink); border: 0;
+  }
+  input[type="range"]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--ink); border: 0; }
+
+  .sounds { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .sound {
+    padding: 0.6rem 1rem; min-height: 2.75rem; border-radius: 999px;
+    background: var(--panel); border: 1.5px solid var(--line);
+  }
+  .sound[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--night); font-weight: 650; }
+
+  .note { color: var(--quiet); margin: 0 0 1rem; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: flex; align-items: stretch; gap: 0.5rem; margin-bottom: 0.55rem; }
+  .fav {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.8rem; text-align: left;
+    padding: 0.7rem 0.9rem; border-radius: 1rem; background: var(--panel); border: 1.5px solid var(--line);
+  }
+  .fav i { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--sw); }
+  .fav b { display: block; font-weight: 650; }
+  .fav small { display: block; color: var(--quiet); font-size: 0.9rem; }
+  .remove { padding: 0 0.8rem; border-radius: 1rem; background: none; border: 1.5px solid var(--line); color: var(--quiet); }
+  .field {
+    width: 100%; min-height: 2.9rem; padding: 0.7rem 0.9rem; border-radius: 1rem;
+    background: var(--night); border: 1.5px solid var(--line);
+  }
+  .field::placeholder { color: var(--quiet); }
+  .pair { display: flex; gap: 0.5rem; }
+  .pair > :first-child { flex: 1; min-width: 0; }
+  .pair > button { flex: none; }
+  .pair > input[type="time"] { flex: none; width: 9.4rem; }
+
+  /* Routines stored on the lamp */
+  h3 { font-size: 1rem; font-weight: 650; margin: 1.5rem 0 0.7rem; color: var(--quiet); }
+  .plain { padding: 0.7rem 1rem; border-radius: 1rem; background: none; border: 1.5px solid var(--line); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  .fav:disabled { cursor: default; }
+  .paused .fav > * { opacity: 0.5; }
+  .switch {
+    flex: none; align-self: center; position: relative; width: 3.25rem; height: 2rem; padding: 0;
+    border: 0; border-radius: 999px; background: var(--line); transition: background-color 0.2s ease;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.5rem; height: 1.5rem;
+    border-radius: 50%; background: var(--ink); transition: transform 0.2s ease;
+  }
+  .switch[aria-checked="true"] { background: #8a6fd1; }
+  .switch[aria-checked="true"]::after { transform: translateX(1.25rem); }
+  .switch:disabled { opacity: 0.45; cursor: default; }
+  .length { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.7rem; color: var(--quiet); }
+  .length input { width: 4.6rem; text-align: center; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem; margin: 0.7rem 0; }
+  .day { aspect-ratio: 1; padding: 0; border-radius: 50%; background: var(--panel); border: 1.5px solid var(--line); }
+  .day[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--night); font-weight: 650; }
+  #routineDetails { margin-top: 0.8rem; min-height: 9rem; font: 0.8rem/1.4 ui-monospace, Menlo, monospace; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .dome, .switch, .switch::after { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1 id="name">Hatch Rest</h1>
+    <p id="status" role="status">Not connected</p>
+    <p class="trouble" id="trouble" role="alert"></p>
+    <div class="connect" id="connectBox">
+      <button class="primary" type="button" id="connect">Connect to the lamp</button>
+      <button class="textlink" type="button" id="chooseAll">Lamp not in the list? Show every nearby device</button>
+    </div>
+    <div id="unsupported" hidden>
+      <p id="unsupportedText"></p>
+      <a class="primary" id="openBluefy" hidden>Open in Bluefy</a>
+    </div>
+  </div>
+
+  <div id="controls" inert>
+    <button id="lamp" type="button" aria-pressed="false" aria-label="Lamp power">
+      <span class="dome"></span><span class="foot"></span>
+    </button>
+    <p id="powerHint">&nbsp;</p>
+
+    <section aria-labelledby="lightTitle">
+      <h2 id="lightTitle">Light</h2>
+      <div class="swatches" id="swatches" role="group" aria-label="Light color"></div>
+      <label class="slider">
+        <span>Brightness <output id="brightnessOut">0%</output></span>
+        <input id="brightness" type="range" min="0" max="100" step="1" value="0">
+      </label>
+    </section>
+
+    <section aria-labelledby="soundTitle">
+      <h2 id="soundTitle">Sound</h2>
+      <div class="sounds" id="sounds" role="group" aria-label="Sound"></div>
+      <label class="slider">
+        <span>Volume <output id="volumeOut">0%</output></span>
+        <input id="volume" type="range" min="0" max="100" step="1" value="0">
+      </label>
+    </section>
+
+    <section aria-labelledby="favTitle">
+      <h2 id="favTitle">Favorites</h2>
+      <p class="note" id="favEmpty">Set the light and sound the way you like them, then save the setup here.</p>
+      <ul class="list" id="favList"></ul>
+      <form class="pair" id="favForm">
+        <input class="field" id="favName" type="text" maxlength="40" placeholder="Name this setup" aria-label="Favorite name" autocomplete="off">
+        <button class="primary" type="submit">Save favorite</button>
+      </form>
+      <p class="trouble" id="favTrouble" role="alert"></p>
+    </section>
+
+    <section aria-labelledby="routineTitle">
+      <h2 id="routineTitle">Routines</h2>
+      <p class="note">Routines are stored in the lamp itself, so they run on schedule with no phone or computer nearby.</p>
+      <button class="plain" type="button" id="routineLoad">Show the lamp's routines</button>
+      <p class="note" id="routineStatus" role="status"></p>
+      <ul class="list" id="routineList"></ul>
+      <p class="note" id="routineEmpty" hidden>The lamp has no routines yet.</p>
+      <p class="note" id="routineClock" hidden></p>
+      <div id="routineGate" hidden>
+        <p class="note">Changing routines writes to the lamp's own memory. The commands were worked out from Hatch's app by open-source projects and are not confirmed on every lamp, so start with one small change and check that it worked.</p>
+        <button class="plain" type="button" id="routineAllow">Allow changes from this page</button>
+      </div>
+      <div class="buttons" id="routineTools" hidden>
+        <button class="plain" type="button" id="routineAdd">Add a routine</button>
+        <button class="plain" type="button" id="routineReload">Read again</button>
+        <button class="plain" type="button" id="routineShowDetails">Show details</button>
+      </div>
+      <form id="routineForm" hidden>
+        <h3 id="routineFormTitle">Add a routine</h3>
+        <div class="pair">
+          <input class="field" id="routineName" type="text" maxlength="16" placeholder="Name, such as Bedtime" aria-label="Routine name" autocomplete="off">
+          <input class="field" id="routineTime" type="time" value="19:00" aria-label="Start time" required>
+        </div>
+        <div class="length">
+          <span>Runs for</span>
+          <input class="field" id="routineHours" type="number" min="0" max="17" step="1" value="12" inputmode="numeric" aria-label="Hours">
+          <span>h</span>
+          <input class="field" id="routineMinutes" type="number" min="0" max="59" step="1" value="0" inputmode="numeric" aria-label="Minutes">
+          <span>min</span>
+        </div>
+        <div class="days" id="routineDays" role="group" aria-label="Days"></div>
+        <select class="field" id="routineSetup" aria-label="Light and sound for the routine"></select>
+        <div class="buttons">
+          <button class="primary" type="submit" id="routineSave">Save routine</button>
+          <button class="plain" type="button" id="routineDelete" hidden>Delete</button>
+          <button class="plain" type="button" id="routineCancel">Cancel</button>
+        </div>
+      </form>
+      <p class="trouble" id="routineTrouble" role="alert"></p>
+      <textarea class="field" id="routineDetails" readonly hidden aria-label="Routine details as stored on the lamp"></textarea>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  // This page controls a lamp, so it refuses to run inside a frame on someone else's page,
+  // where taps could be steered without the person seeing what they are tapping.
+  if (window.top !== window.self) {
+    document.body.textContent = 'Open this page directly. It does not run inside another page.';
+    return;
+  }
+
+  // ---- the original Hatch Rest over Bluetooth ----
+  var SVC_REST = '02240001-5efd-47eb-9c1a-de53f7a2b232';   // holds the command characteristic
+  var SVC_STATE = '02260001-5efd-47eb-9c1a-de53f7a2b232';  // holds the state characteristic
+  var CHAR_TX = '02240002-5efd-47eb-9c1a-de53f7a2b232';
+  var CHAR_STATE = '02260002-5efd-47eb-9c1a-de53f7a2b232';
+  var ADVERTISED = 0x180a;  // the lamp announces the standard Device Information service
+  var SOUNDS = [
+    { id: 0, name: 'No sound' }, { id: 2, name: 'Stream' }, { id: 3, name: 'White noise' },
+    { id: 4, name: 'Dryer' }, { id: 5, name: 'Ocean' }, { id: 6, name: 'Wind' },
+    { id: 7, name: 'Rain' }, { id: 9, name: 'Birds' }, { id: 10, name: 'Crickets' },
+    { id: 11, name: 'Brahms lullaby' }, { id: 13, name: 'Twinkle twinkle' }, { id: 14, name: 'Rock-a-bye' }
+  ];
+  var SWATCHES = [
+    { name: 'Warm white', rgb: [255, 190, 130] },
+    { name: 'Candle', rgb: [255, 140, 40] },
+    { name: 'Red', rgb: [255, 0, 0] },
+    { name: 'Pink', rgb: [255, 90, 140] },
+    { name: 'Purple', rgb: [150, 70, 255] },
+    { name: 'Blue', rgb: [40, 90, 255] },
+    { name: 'Teal', rgb: [0, 200, 170] },
+    { name: 'Green', rgb: [40, 220, 80] },
+    { name: 'Yellow', rgb: [255, 220, 60] },
+    { name: 'White', rgb: [255, 255, 255] },
+    { name: 'Rainbow', rgb: [254, 254, 254] }   // this exact colour is the lamp's rainbow mode
+  ];
+  var RAINBOW_CSS = 'linear-gradient(135deg, #ff6464, #f2e25a, #62d985, #56a9ff, #a276ff)';
+  var STORE_KEY = 'hatch-remote-favorites';
+  var RELEASE_AFTER = 15000;  // let go of the lamp this long after the page goes to the background
+
+  // Routines live in the lamp's ten program slots. Program commands go to the same command
+  // characteristic; the lamp answers each one on a second characteristic, ending with OK or an error.
+  var CHAR_RX = '02240003-5efd-47eb-9c1a-de53f7a2b232';
+  var SVC_INFO = 0x180a;        // standard Device Information service
+  var CHAR_FIRMWARE = 0x2a26;   // firmware revision text
+  var REPLY_ENDS = ['OK', 'E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'Unknown'];
+  var SLOTS = 10;
+  var EXISTS = 0x80, ENABLED = 0x40, LIGHT_ON = 0x04, SOUND_ON = 0x01;
+  var MIN_LENGTH = 60, MAX_LENGTH = 17 * 3600 + 59 * 60;
+  var DAYS = [   // shown Monday first; the lamp counts Sunday as the first bit
+    { name: 'Monday', bit: 0x02 }, { name: 'Tuesday', bit: 0x04 }, { name: 'Wednesday', bit: 0x08 },
+    { name: 'Thursday', bit: 0x10 }, { name: 'Friday', bit: 0x20 }, { name: 'Saturday', bit: 0x40 },
+    { name: 'Sunday', bit: 0x01 }
+  ];
+  var ALLOW_KEY = 'hatch-remote-allow-routine-changes';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var device = null;     // the lamp picked in the browser's chooser
+  var tx = null;         // command characteristic
+  var stateChar = null;  // state characteristic
+  var link = 'idle';     // idle | connecting | ready | lost
+  var away = false;      // true when this page let go of the lamp on purpose
+  var working = 0;       // conversations with the lamp in progress
+  var line = Promise.resolve();
+  var releaseTimer = null;
+  var lamp = null;       // what the lamp last reported
+  var view = null;       // what this page shows (updates straight away)
+  var queued = null;
+  var busy = false;
+  var problem = '';
+  var favorites = loadFavorites();
+
+  var restService = null;   // the lamp's command service, kept to reach the reply characteristic
+  var rx = null;            // reply characteristic, once this page is listening to it
+  var waiting = null;       // the program command currently waiting for its answer
+  var routines = null;      // null until read from the lamp
+  var routineBusy = '';     // progress text while reading or changing routines
+  var routineTrouble = '';
+  var editing = 0;          // slot open in the form; 0 closed, -1 a new routine
+  var formDays = 0x7f;
+  var allowChanges = false;
+  try { allowChanges = localStorage.getItem(ALLOW_KEY) === 'yes'; } catch (e) {}
+
+  function same(a, b) { return a[0] === b[0] && a[1] === b[1] && a[2] === b[2]; }
+  function isRainbow(c) { return same(c, [254, 254, 254]); }
+  function css(c) { return 'rgb(' + c.join(',') + ')'; }
+  function dotColor(c) { return isRainbow(c) ? RAINBOW_CSS : css(c); }
+  function copy(s) { return { power: s.power, color: s.color.slice(), brightness: s.brightness, brightnessRaw: s.brightnessRaw, sound: s.sound, volume: s.volume, volumeRaw: s.volumeRaw }; }
+  function soundName(id) {
+    for (var i = 0; i < SOUNDS.length; i++) if (SOUNDS[i].id === id) return SOUNDS[i].name;
+    return 'Sound ' + id;
+  }
+  function describeSetup(s) {
+    return 'Light ' + s.brightness + '%, ' + (s.sound ? soundName(s.sound).toLowerCase() + ' at ' + s.volume + '%' : 'no sound');
+  }
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function pause(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+  function hex2(n) { return (n < 16 ? '0' : '') + n.toString(16); }
+  function pctToRaw(pct) { return Math.max(0, Math.min(255, Math.round(pct * 255 / 100))); }
+  function rawToPct(raw) { return Math.max(0, Math.min(100, Math.round(raw * 100 / 255))); }
+
+  // The lamp reports its state as tagged fields: T time, C colour and brightness, S sound and volume,
+  // P power, and e / E about the routine that is running or next.
+  function parseFeedback(bytes) {
+    var found = {};
+    var i = 0;
+    while (i < bytes.length) {
+      var tag = bytes[i];
+      if (tag === 0x54) { i += 5; }
+      else if (tag === 0x43 && i + 4 < bytes.length) {
+        found.color = [bytes[i + 1], bytes[i + 2], bytes[i + 3]];
+        found.brightnessRaw = bytes[i + 4];
+        i += 5;
+      }
+      else if (tag === 0x53 && i + 2 < bytes.length) { found.sound = bytes[i + 1]; found.volumeRaw = bytes[i + 2]; i += 3; }
+      // Hatch's own app treats the lamp as off only when both top bits are set.
+      else if (tag === 0x50 && i + 1 < bytes.length) { found.power = (bytes[i + 1] & 0xc0) !== 0xc0; i += 2; }
+      else if (tag === 0x65) { i += 2; }
+      else if (tag === 0x45) { i += 6; }
+      else break;
+    }
+    if (!found.color || found.sound === undefined || found.power === undefined) {
+      throw new Error('The lamp answered in a format this page does not recognise.');
+    }
+    return {
+      power: found.power, color: found.color,
+      brightness: rawToPct(found.brightnessRaw), brightnessRaw: found.brightnessRaw,
+      sound: found.sound, volume: rawToPct(found.volumeRaw), volumeRaw: found.volumeRaw
+    };
+  }
+
+  // Turn requested changes into the lamp's text commands, in a sensible order.
+  function plan(current, changes) {
+    var commands = [];
+    if (changes.power === true) commands.push('SI01');
+    if (changes.color !== undefined || changes.brightness !== undefined) {
+      var c = changes.color !== undefined ? changes.color : current.color;
+      var raw = changes.brightness !== undefined ? pctToRaw(changes.brightness) : current.brightnessRaw;
+      commands.push('SC' + hex2(c[0]) + hex2(c[1]) + hex2(c[2]) + hex2(raw));
+    }
+    if (changes.sound !== undefined) commands.push('SN' + hex2(changes.sound));
+    if (changes.volume !== undefined) commands.push('SV' + hex2(pctToRaw(changes.volume)));
+    if (changes.power === false) commands.push('SI00');
+    return commands;
+  }
+
+  // ---- Bluetooth ----
+
+  async function openLink() {
+    var server = await device.gatt.connect();
+    var rest = await server.getPrimaryService(SVC_REST);
+    restService = rest;
+    rx = null;
+    tx = await rest.getCharacteristic(CHAR_TX);
+    var info = await server.getPrimaryService(SVC_STATE);
+    stateChar = await info.getCharacteristic(CHAR_STATE);
+    try {  // live updates when someone taps the lamp itself; fine to do without
+      stateChar.addEventListener('characteristicvaluechanged', onNotified);
+      await stateChar.startNotifications();
+    } catch (e) {}
+  }
+
+  async function readState() {
+    var value = await stateChar.readValue();
+    return parseFeedback(new Uint8Array(value.buffer, value.byteOffset, value.byteLength));
+  }
+
+  async function send(command) {
+    var data = new TextEncoder().encode(command);
+    if (tx.writeValueWithResponse) await tx.writeValueWithResponse(data);
+    else await tx.writeValue(data);
+  }
+
+  // One conversation with the lamp at a time, with one fresh attempt if the first fails.
+  // Routine changes pass once = true: a half-sent change is never sent again automatically.
+  function talk(job, once) {
+    working++;
+    var result = line.then(run, run);
+    line = result.then(function () {}, function () {});
+    return result.finally(function () { working--; });
+
+    async function run() {
+      for (var attempt = 1; ; attempt++) {
+        try {
+          if (!device.gatt.connected || !tx || !stateChar) await openLink();
+          return await job();
+        } catch (error) {
+          if (once) throw error;
+          tx = null;
+          stateChar = null;
+          if (attempt >= 2) throw error;
+          try { device.gatt.disconnect(); } catch (e) {}
+          await pause(400);
+        }
+      }
+    }
+  }
+
+  function applyChanges(changes) {
+    return talk(async function () {
+      var commands = plan(await readState(), changes);
+      for (var i = 0; i < commands.length; i++) { await send(commands[i]); await pause(150); }
+      if (commands.length) await pause(700);  // the lamp needs a moment before it reports the new state
+      return await readState();
+    });
+  }
+
+  function explain(error) {
+    var name = error && error.name;
+    var text = String((error && error.message) || error || '');
+    if (name === 'SecurityError' || name === 'NotAllowedError') return 'Bluetooth was not allowed for this page. Allow it and try again.';
+    if (name === 'NotFoundError') return 'That device does not look like an original Hatch Rest. Choose the lamp again.';
+    if (text.indexOf('does not recognise') >= 0) return text;
+    return 'Could not reach the lamp. Check that it is plugged in and nearby, and that the Hatch app is closed on every phone.';
+  }
+
+  // Opens the browser's device chooser. Browsers only allow this from a tap.
+  async function choose(showAll) {
+    var options = { optionalServices: [SVC_REST, SVC_STATE, SVC_INFO] };
+    if (showAll) options.acceptAllDevices = true;
+    else options.filters = [{ services: [ADVERTISED] }];
+    problem = '';
+    var picked;
+    try {
+      picked = await navigator.bluetooth.requestDevice(options);
+    } catch (error) {
+      if (!error || error.name !== 'NotFoundError') problem = explain(error);  // NotFoundError here means the chooser was closed
+      render();
+      return;
+    }
+    if (device && device !== picked) {
+      device.removeEventListener('gattserverdisconnected', onDropped);
+      try { device.gatt.disconnect(); } catch (e) {}
+      tx = null;
+      stateChar = null;
+      routines = null;   // a different lamp has different routines
+      editing = 0;
+      routineTrouble = '';
+    }
+    device = picked;
+    device.addEventListener('gattserverdisconnected', onDropped);
+    await reconnect();
+  }
+
+  async function reconnect() {
+    if (!device || link === 'connecting') return;
+    away = false;
+    link = 'connecting';
+    problem = '';
+    render();
+    try {
+      lamp = await talk(readState);
+      if (!queued) view = copy(lamp);
+      link = 'ready';
+    } catch (error) {
+      link = 'lost';
+      problem = explain(error);
+    }
+    render();
+  }
+
+  async function refresh() {
+    try {
+      lamp = await talk(readState);
+      if (!queued && !busy) view = copy(lamp);
+    } catch (error) {
+      link = 'lost';
+      problem = explain(error);
+    }
+    render();
+  }
+
+  function onDropped() {
+    tx = null;
+    stateChar = null;
+    rx = null;
+    if (waiting) {  // an answer that can no longer arrive
+      var lost = waiting;
+      waiting = null;
+      clearTimeout(lost.timer);
+      lost.reject(new Error('The lamp disconnected before answering.'));
+    }
+    if (working || link !== 'ready') return;  // a conversation in progress handles its own retry
+    link = 'lost';
+    render();
+    if (!away && !document.hidden) reconnect();
+  }
+
+  function onNotified(event) {
+    if (busy || queued || link !== 'ready') return;
+    try {
+      var value = event.target.value;
+      lamp = parseFeedback(new Uint8Array(value.buffer, value.byteOffset, value.byteLength));
+      view = copy(lamp);
+      render();
+    } catch (e) {}
+  }
+
+  // ---- page state ----
+
+  function render() {
+    var status = $('status');
+    if (link === 'idle') status.textContent = 'Not connected';
+    else if (link === 'connecting') status.textContent = 'Connecting…';
+    else if (link === 'lost') status.textContent = away ? 'Paused while this page was in the background' : 'Disconnected';
+    else if (busy) status.textContent = 'Sending to the lamp…';
+    else if (!view.power) status.textContent = 'Off';
+    else status.textContent = view.sound ? 'On, playing ' + soundName(view.sound).toLowerCase() : 'On, no sound';
+
+    $('trouble').textContent = problem;
+    $('name').textContent = device && device.name ? device.name : 'Hatch Rest';
+    $('connectBox').hidden = link === 'ready' || link === 'connecting';
+    $('connect').textContent = device ? 'Reconnect' : 'Connect to the lamp';
+    $('chooseAll').textContent = device ? 'Choose the lamp again' : 'Lamp not in the list? Show every nearby device';
+    $('controls').inert = link !== 'ready';
+
+    var lampEl = $('lamp');
+    var on = !!(view && view.power);
+    lampEl.setAttribute('aria-pressed', on ? 'true' : 'false');
+    lampEl.classList.toggle('rainbow', !!(view && isRainbow(view.color)));
+    lampEl.style.setProperty('--c', view ? css(view.color) : 'rgb(255,190,130)');
+    lampEl.style.setProperty('--b', on ? Math.max(0.12, view.brightness / 100) : 0);
+    $('powerHint').textContent = !view ? ' ' : on ? 'Tap the lamp to turn it off' : 'Tap the lamp to turn it on';
+
+    renderFavorites();
+    renderRoutines();
+    if (!view) return;
+
+    var matched = false;
+    var buttons = $('swatches').querySelectorAll('button.swatch');
+    for (var i = 0; i < buttons.length; i++) {
+      var hit = same(SWATCHES[i].rgb, view.color);
+      matched = matched || hit;
+      buttons[i].setAttribute('aria-pressed', hit ? 'true' : 'false');
+    }
+    $('customWrap').setAttribute('aria-pressed', matched ? 'false' : 'true');
+
+    if (document.activeElement !== $('brightness')) $('brightness').value = view.brightness;
+    if (document.activeElement !== $('volume')) $('volume').value = view.volume;
+    $('brightnessOut').textContent = Math.round($('brightness').value) + '%';
+    $('volumeOut').textContent = Math.round($('volume').value) + '%';
+
+    var chips = $('sounds').children;
+    for (var j = 0; j < chips.length; j++) {
+      chips[j].setAttribute('aria-pressed', Number(chips[j].dataset.id) === view.sound ? 'true' : 'false');
+    }
+  }
+
+  function change(patch) {
+    if (!view || link !== 'ready') return;
+    if (patch.power === undefined && !view.power) patch.power = true;  // adjusting anything wakes the lamp
+    for (var key in patch) view[key] = patch[key];
+    queued = Object.assign(queued || {}, patch);
+    problem = '';
+    render();
+    pump();
+  }
+
+  async function pump() {
+    if (busy) return;
+    busy = true;
+    render();
+    while (queued) {
+      var body = queued;
+      queued = null;
+      try {
+        lamp = await applyChanges(body);
+        if (!queued) view = copy(lamp);
+      } catch (error) {
+        queued = null;
+        view = lamp ? copy(lamp) : null;
+        link = 'lost';
+        problem = explain(error);
+        break;
+      }
+      render();
+    }
+    busy = false;
+    render();
+  }
+
+  // ---- favorites (kept in this browser on this phone) ----
+
+  // Saved favorites are checked before use, so damaged or tampered storage cannot send odd values to the lamp.
+  function isByte(n) { return Number.isInteger(n) && n >= 0 && n <= 255; }
+  function isPercent(n) { return typeof n === 'number' && n >= 0 && n <= 100; }
+  function isFavorite(f) {
+    return !!f && typeof f.name === 'string' && f.name.length > 0 && f.name.length <= 40 &&
+      Array.isArray(f.color) && f.color.length === 3 && f.color.every(isByte) &&
+      isPercent(f.brightness) && isPercent(f.volume) && isByte(f.sound);
+  }
+
+  function loadFavorites() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(isFavorite).slice(0, 50) : [];
+    } catch (e) { return []; }
+  }
+
+  function storeFavorites() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(favorites)); return true; }
+    catch (e) { return false; }
+  }
+
+  function renderFavorites() {
+    var list = $('favList');
+    list.textContent = '';
+    $('favEmpty').hidden = favorites.length > 0;
+    favorites.forEach(function (f, index) {
+      var li = el('li');
+      var go = el('button', 'fav');
+      go.type = 'button';
+      var dot = el('i');
+      dot.style.setProperty('--sw', dotColor(f.color));
+      var text = el('span');
+      text.appendChild(el('b', '', f.name));
+      text.appendChild(el('small', '', describeSetup(f)));
+      go.appendChild(dot);
+      go.appendChild(text);
+      go.addEventListener('click', function () {
+        change({ power: true, color: f.color.slice(), brightness: f.brightness, sound: f.sound, volume: f.volume });
+      });
+      var remove = el('button', 'remove', 'Remove');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove ' + f.name);
+      remove.addEventListener('click', function () {
+        favorites.splice(index, 1);
+        storeFavorites();
+        render();
+      });
+      li.appendChild(go);
+      li.appendChild(remove);
+      list.appendChild(li);
+    });
+  }
+
+  // ---- routines stored on the lamp ----
+  //
+  // Each of the lamp's ten slots holds a start time, a length, the days it repeats, and the light
+  // and sound to use. Reading uses EG? commands; saving sends ESB (begin), one ES? command per
+  // field, then ESF (finish). The lamp must answer OK to every step.
+
+  function HEX(n, digits) {
+    var text = n.toString(16).toUpperCase();
+    while (text.length < digits) text = '0' + text;
+    return text;
+  }
+
+  function hexValue(text, maxDigits, what) {
+    if (!new RegExp('^[0-9A-Fa-f]{1,' + maxDigits + '}$').test(text)) {
+      throw new Error('The lamp sent an unexpected ' + what + ' (' + text.slice(0, 24) + ').');
+    }
+    return parseInt(text, 16);
+  }
+
+  async function listenForReplies() {
+    if (rx) return;
+    var found = await restService.getCharacteristic(CHAR_RX);
+    found.addEventListener('characteristicvaluechanged', onReply);
+    await found.startNotifications();
+    rx = found;
+  }
+
+  function onReply(event) {
+    if (!waiting) return;
+    var value = event.target.value;
+    var text = new TextDecoder().decode(new Uint8Array(value.buffer, value.byteOffset, value.byteLength));
+    if (REPLY_ENDS.indexOf(text) < 0) {  // part of the answer; the closing word follows
+      waiting.payload += text;
+      if (waiting.payload.length <= 200) return;
+      text = 'answer too long';
+    }
+    var done = waiting;
+    waiting = null;
+    clearTimeout(done.timer);
+    if (text === 'OK') done.resolve(done.payload);
+    else done.reject(new Error('The lamp refused the ' + done.command.slice(0, 3) + ' step (' + text + ').'));
+  }
+
+  // Send one program command and wait for the lamp's explicit answer.
+  function request(command) {
+    return new Promise(function (resolve, reject) {
+      var mine = { command: command, payload: '', resolve: resolve, reject: reject, timer: 0 };
+      mine.timer = setTimeout(function () {
+        if (waiting === mine) waiting = null;
+        reject(new Error('The lamp did not answer the ' + command.slice(0, 3) + ' step.'));
+      }, 5000);
+      waiting = mine;
+      send(command).catch(function (error) {
+        if (waiting === mine) waiting = null;
+        clearTimeout(mine.timer);
+        reject(error);
+      });
+    });
+  }
+
+  // Newer firmware keeps a button-lock setting with each routine; older firmware does not know that command.
+  async function buttonSettingSupported() {
+    try {
+      var info = await device.gatt.getPrimaryService(SVC_INFO);
+      var value = await (await info.getCharacteristic(CHAR_FIRMWARE)).readValue();
+      var version = new TextDecoder().decode(new Uint8Array(value.buffer, value.byteOffset, value.byteLength)).replace(/[\u0000\s]+$/, '');
+      return version.length <= 32 && /^[0-9]+(\.[0-9]+)*$/.test(version) && parseInt(version.replace(/\./g, ''), 10) >= 10431;
+    } catch (e) { return false; }
+  }
+
+  async function readSlot(slot, withButtons) {
+    var id = HEX(slot, 2);
+    var flags = hexValue(await request('EGL' + id), 2, 'routine flag');
+    if (!(flags & EXISTS)) return { slot: slot, exists: false, flags: flags };
+    var rgba = await request('EGC' + id);
+    if (!/^[0-9A-Fa-f]{8}$/.test(rgba)) throw new Error('The lamp sent an unexpected routine color (' + rgba.slice(0, 24) + ').');
+    var p = {
+      slot: slot, exists: true, flags: flags,
+      color: [parseInt(rgba.slice(0, 2), 16), parseInt(rgba.slice(2, 4), 16), parseInt(rgba.slice(4, 6), 16)],
+      brightnessRaw: parseInt(rgba.slice(6, 8), 16)
+    };
+    p.duration = hexValue(await request('EGD' + id), 8, 'routine length');
+    p.power = hexValue(await request('EGI' + id), 2, 'routine mode');
+    p.buttons = withButtons ? hexValue(await request('EGM' + id), 8, 'routine button setting') : null;
+    p.sound = hexValue(await request('EGN' + id), 2, 'routine sound');
+    p.presets = await request('EGP' + id);  // read for the record; the app never writes it back
+    var start = await request('EGT' + id);
+    if (!/^[0-9]{14}[A-Za-z]?$/.test(start)) throw new Error('The lamp sent an unexpected routine time (' + start.slice(0, 24) + ').');
+    p.start = start.slice(0, 14);  // local date and time, yyyyMMddHHmmss
+    p.volumeRaw = hexValue(await request('EGV' + id), 2, 'routine volume');
+    p.name = await request('EGX' + id);
+    p.days = hexValue(await request('EGW' + id), 2, 'routine days');
+    return p;
+  }
+
+  function sameRoutine(a, b) {
+    if (!a.exists || !b.exists) return a.exists === b.exists;
+    return a.flags === b.flags && a.name === b.name && a.start === b.start && a.duration === b.duration && a.days === b.days &&
+      same(a.color, b.color) && a.brightnessRaw === b.brightnessRaw && a.sound === b.sound && a.volumeRaw === b.volumeRaw &&
+      a.power === b.power && a.buttons === b.buttons;
+  }
+
+  function routineCommands(p) {
+    var commands = [
+      'ESB' + HEX(p.slot, 2),
+      'EST' + p.start,
+      'ESD' + HEX(p.duration, 4),
+      'ESW' + HEX(p.days, 2),
+      'ESI' + HEX(p.power, 2),
+      'ESC' + HEX(p.color[0], 2) + HEX(p.color[1], 2) + HEX(p.color[2], 2) + HEX(p.brightnessRaw, 2),
+      'ESN' + HEX(p.sound, 2),
+      'ESV' + HEX(p.volumeRaw, 2),
+      'ESX' + p.name
+    ];
+    if (p.buttons !== null && p.buttons <= 0xffff) commands.push('ESM' + HEX(p.buttons, 4) + '0000');
+    commands.push('ESL' + HEX(p.flags, 2), 'ESF');
+    return commands;
+  }
+
+  function routineMessage(error) {
+    var text = String((error && error.message) || '');
+    return /^(The lamp|This routine|Give|Pick|Enter|A routine|Set a)/.test(text) ? text : explain(error);
+  }
+
+  async function loadRoutines() {
+    if (routineBusy || link !== 'ready') return;
+    routineTrouble = '';
+    editing = 0;
+    routineBusy = 'Reading routines from the lamp…';
+    render();
+    try {
+      routines = await talk(async function () {
+        await listenForReplies();
+        var withButtons = await buttonSettingSupported();
+        var slots = [];
+        for (var slot = 1; slot <= SLOTS; slot++) {
+          routineBusy = 'Reading routine ' + slot + ' of ' + SLOTS + '…';
+          render();
+          slots.push(await readSlot(slot, withButtons));
+        }
+        var clock = null;
+        try {
+          var reply = await request('GT');
+          if (/^[0-9]{14}/.test(reply)) clock = reply.slice(0, 14);
+        } catch (e) {}
+        return { slots: slots, clock: clock, clockReadAt: Date.now(), buttons: withButtons };
+      }, true);
+    } catch (error) {
+      routineTrouble = routineMessage(error);
+    }
+    routineBusy = '';
+    render();
+  }
+
+  // Change one slot. The slot is read again first and must still match what this page showed;
+  // the commands are sent once; the slot is then read back and must match what was intended.
+  async function changeRoutine(slot, label, commands, expected) {
+    if (routineBusy || !routines || !allowChanges || link !== 'ready') return false;
+    var shown = routines.slots[slot - 1];
+    var done = false;
+    routineTrouble = '';
+    routineBusy = label;
+    render();
+    try {
+      await talk(async function () {
+        await listenForReplies();
+        var current = await readSlot(slot, routines.buttons);
+        if (!sameRoutine(current, shown)) {
+          routines.slots[slot - 1] = current;
+          throw new Error('This routine changed on the lamp since it was read. It has been read again; check it and try once more.');
+        }
+        try {
+          for (var i = 0; i < commands.length; i++) await request(commands[i]);
+        } catch (error) {
+          try { routines.slots[slot - 1] = await readSlot(slot, routines.buttons); } catch (e) {}
+          throw new Error(routineMessage(error) + ' The change may be incomplete, so check this routine before trying again.');
+        }
+        var after = await readSlot(slot, routines.buttons);
+        routines.slots[slot - 1] = after;
+        if (!sameRoutine(after, expected)) throw new Error('The lamp stored something different from what was sent. Check this routine.');
+      }, true);
+      done = true;
+    } catch (error) {
+      routineTrouble = routineMessage(error);
+    }
+    routineBusy = '';
+    render();
+    return done;
+  }
+
+  function setRoutineEnabled(slot, on) {
+    var p = routines.slots[slot - 1];
+    var flags = on ? p.flags | ENABLED : p.flags & ~ENABLED;
+    var expected = Object.assign({}, p, { flags: flags });
+    return changeRoutine(slot, on ? 'Switching the routine on…' : 'Switching the routine off…',
+      ['ESB' + HEX(slot, 2), 'ESL' + HEX(flags, 2), 'ESF'], expected);
+  }
+
+  function deleteRoutine(slot) {
+    return changeRoutine(slot, 'Deleting the routine…', ['ESB' + HEX(slot, 2), 'ESL00', 'ESF'], { slot: slot, exists: false });
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // Build the routine described by the form. Anything the form does not show is carried over unchanged.
+  function routineFromForm() {
+    var base = editing > 0 ? routines.slots[editing - 1] : null;
+    var name = $('routineName').value.trim();
+    if (!/^[\x20-\x7e]{1,16}$/.test(name) || REPLY_ENDS.indexOf(name) >= 0) {
+      throw new Error('Give the routine a name of up to 16 plain letters, numbers or spaces.');
+    }
+    var time = $('routineTime').value;
+    if (!/^\d\d:\d\d/.test(time)) throw new Error('Pick a start time.');
+    var hours = Number($('routineHours').value);
+    var minutes = Number($('routineMinutes').value);
+    if (!Number.isInteger(hours) || !Number.isInteger(minutes) || hours < 0 || minutes < 0 || minutes > 59) {
+      throw new Error('Enter the length in whole hours and minutes.');
+    }
+    var length = hours * 3600 + minutes * 60;
+    if (base && Math.floor(base.duration / 3600) === hours && Math.floor(base.duration % 3600 / 60) === minutes) length = base.duration;
+    if (length < MIN_LENGTH || length > MAX_LENGTH) throw new Error('A routine runs for between 1 minute and 17 hours 59 minutes.');
+    if (!formDays) throw new Error('Pick at least one day.');
+
+    var source = $('routineSetup').value === 'current' || !base ? lamp : base;
+    var light = source.brightnessRaw > 0;
+    var sound = source.sound !== 0;
+    if (!light && !sound) throw new Error('Set a light or a sound above first, so the routine has something to turn on.');
+
+    var hhmm = time.slice(0, 2) + time.slice(3, 5);
+    var today = new Date();
+    var start = base && base.start.slice(8, 12) === hhmm
+      ? base.start
+      : String(today.getFullYear()) + pad2(today.getMonth() + 1) + pad2(today.getDate()) + hhmm + '00';
+
+    var flags;
+    if (!base) flags = EXISTS | ENABLED;
+    else if ((base.brightnessRaw > 0) === light && (base.sound !== 0) === sound) flags = base.flags;
+    else flags = base.flags & ~(LIGHT_ON | SOUND_ON);
+    if (!base || flags !== base.flags) {
+      if (light) flags = (flags | LIGHT_ON) & ~0x08;  // 0x08 and 0x02 are the matching "off" marks
+      if (sound) flags = (flags | SOUND_ON) & ~0x02;
+    }
+
+    var slot = base ? base.slot : 0;
+    for (var i = 0; !slot && i < SLOTS; i++) if (!routines.slots[i].exists) slot = i + 1;
+    if (!slot) throw new Error('The lamp holds ten routines at most. Delete one to make room.');
+    return {
+      slot: slot, exists: true, flags: flags, name: name, start: start, duration: length, days: formDays,
+      color: source.color.slice(), brightnessRaw: source.brightnessRaw, sound: source.sound, volumeRaw: source.volumeRaw,
+      power: base ? base.power : 0xff, buttons: base ? base.buttons : (routines.buttons ? 0 : null),
+      presets: base ? base.presets : ''
+    };
+  }
+
+  function showTime(hhmm) {
+    return new Date(2000, 0, 1, Number(hhmm.slice(0, 2)), Number(hhmm.slice(2, 4))).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+  function showLength(seconds) {
+    var h = Math.floor(seconds / 3600);
+    var m = Math.floor(seconds % 3600 / 60);
+    return (h ? h + ' h' : '') + (h && m ? ' ' : '') + (m || !h ? m + ' min' : '');
+  }
+  function showDays(mask) {
+    if (mask === 0x7f) return 'Every day';
+    if (mask === 0x3e) return 'Weekdays';
+    if (mask === 0x41) return 'Weekends';
+    var names = DAYS.filter(function (d) { return mask & d.bit; }).map(function (d) { return d.name.slice(0, 3); });
+    return names.length ? names.join(', ') : 'No days';
+  }
+  function setupOf(p) { return { brightness: rawToPct(p.brightnessRaw), sound: p.sound, volume: rawToPct(p.volumeRaw) }; }
+
+  function routineDetails() {
+    var lines = ['Lamp clock: ' + (routines.clock || 'not read') + '. Button setting: ' + (routines.buttons ? 'supported' : 'not supported') + '.'];
+    routines.slots.forEach(function (p) {
+      lines.push(!p.exists
+        ? 'Slot ' + p.slot + ': empty (flags ' + HEX(p.flags, 2) + ')'
+        : 'Slot ' + p.slot + ': flags ' + HEX(p.flags, 2) + ', start ' + p.start + ', length ' + HEX(p.duration, 4) + ', days ' + HEX(p.days, 2) +
+          ', color ' + HEX(p.color[0], 2) + HEX(p.color[1], 2) + HEX(p.color[2], 2) + HEX(p.brightnessRaw, 2) +
+          ', sound ' + HEX(p.sound, 2) + ', volume ' + HEX(p.volumeRaw, 2) + ', mode ' + HEX(p.power, 2) +
+          ', buttons ' + (p.buttons === null ? 'n/a' : HEX(p.buttons, 4)) + ', presets ' + (p.presets || 'none') + ', name "' + p.name + '"');
+    });
+    return lines.join('\n');
+  }
+
+  function renderRoutines() {
+    var locked = !allowChanges || !!routineBusy;
+    $('routineLoad').hidden = !!routines || !!routineBusy;
+    $('routineStatus').textContent = routineBusy;
+    $('routineTrouble').textContent = routineTrouble;
+
+    var list = $('routineList');
+    list.textContent = '';
+    var present = routines ? routines.slots.filter(function (p) { return p.exists; }) : [];
+    present.sort(function (a, b) { return a.start.slice(8) < b.start.slice(8) ? -1 : a.start.slice(8) > b.start.slice(8) ? 1 : a.slot - b.slot; });
+    present.forEach(function (p) {
+      var on = !!(p.flags & ENABLED);
+      var title = p.name || 'Routine ' + p.slot;
+      var li = el('li', on ? '' : 'paused');
+      var open = el('button', 'fav');
+      open.type = 'button';
+      open.disabled = locked;
+      var dot = el('i');
+      dot.style.setProperty('--sw', dotColor(p.color));
+      var text = el('span');
+      text.appendChild(el('b', '', showTime(p.start.slice(8, 12)) + '\u2002' + title));
+      text.appendChild(el('small', '', showDays(p.days) + ', for ' + showLength(p.duration) + '. ' + describeSetup(setupOf(p))));
+      open.appendChild(dot);
+      open.appendChild(text);
+      open.addEventListener('click', function () { openRoutineForm(p.slot); });
+      var toggle = el('button', 'switch');
+      toggle.type = 'button';
+      toggle.disabled = locked;
+      toggle.setAttribute('role', 'switch');
+      toggle.setAttribute('aria-checked', on ? 'true' : 'false');
+      toggle.setAttribute('aria-label', title + ' routine');
+      toggle.addEventListener('click', function () { setRoutineEnabled(p.slot, !on); });
+      li.appendChild(open);
+      li.appendChild(toggle);
+      list.appendChild(li);
+    });
+    $('routineEmpty').hidden = !routines || present.length > 0;
+
+    var clock = $('routineClock');
+    clock.hidden = !routines || !routines.clock;
+    if (routines && routines.clock) {
+      var c = routines.clock;
+      var lampTime = new Date(Number(c.slice(0, 4)), Number(c.slice(4, 6)) - 1, Number(c.slice(6, 8)),
+        Number(c.slice(8, 10)), Number(c.slice(10, 12)), Number(c.slice(12, 14)));
+      var ahead = Math.round((lampTime.getTime() - routines.clockReadAt) / 60000);
+      clock.textContent = 'Routines follow the lamp\'s own clock, which read ' + showTime(c.slice(8, 12)) + ' when checked.' +
+        (Math.abs(ahead) < 2 ? '' : ' That is ' + Math.abs(ahead) + ' minutes ' + (ahead > 0 ? 'ahead of' : 'behind') +
+          ' this device, so routines will start that much ' + (ahead > 0 ? 'early' : 'late') + '. Sync Time in the Hatch app corrects it.');
+    }
+
+    $('routineGate').hidden = !routines || allowChanges;
+    $('routineTools').hidden = !routines;
+    $('routineAdd').hidden = !allowChanges || editing !== 0 || present.length >= SLOTS;
+    $('routineAdd').disabled = $('routineReload').disabled = !!routineBusy;
+    $('routineForm').hidden = editing === 0 || !routines;
+    $('routineSave').disabled = $('routineDelete').disabled = !!routineBusy;
+    if (!$('routineDetails').hidden && routines) $('routineDetails').value = routineDetails();
+  }
+
+  function renderDays() {
+    var chips = $('routineDays').children;
+    for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', formDays & DAYS[i].bit ? 'true' : 'false');
+  }
+
+  function openRoutineForm(slot) {
+    var p = slot > 0 ? routines.slots[slot - 1] : null;
+    var length = p ? p.duration : 12 * 3600;
+    editing = slot;
+    routineTrouble = '';
+    $('routineFormTitle').textContent = p ? 'Edit routine' : 'Add a routine';
+    $('routineName').value = p ? p.name : '';
+    $('routineTime').value = p ? p.start.slice(8, 10) + ':' + p.start.slice(10, 12) : '19:00';
+    $('routineHours').value = Math.floor(length / 3600);
+    $('routineMinutes').value = Math.floor(length % 3600 / 60);
+    formDays = p ? p.days : 0x7f;
+    var select = $('routineSetup');
+    select.textContent = '';
+    if (p) {
+      var keep = el('option', '', 'Keep its light and sound: ' + describeSetup(setupOf(p)).toLowerCase());
+      keep.value = 'keep';
+      select.appendChild(keep);
+    }
+    var current = el('option', '', 'Use the light and sound set above');
+    current.value = 'current';
+    select.appendChild(current);
+    $('routineDelete').hidden = !p;
+    renderDays();
+    render();
+    $('routineForm').scrollIntoView({ block: 'nearest' });
+  }
+
+  function buildDays() {
+    DAYS.forEach(function (day) {
+      var b = el('button', 'day', day.name.charAt(0));
+      b.type = 'button';
+      b.setAttribute('aria-label', day.name);
+      b.addEventListener('click', function () { formDays ^= day.bit; renderDays(); });
+      $('routineDays').appendChild(b);
+    });
+  }
+
+  // ---- controls ----
+
+  function buildSwatches() {
+    var wrap = $('swatches');
+    SWATCHES.forEach(function (s) {
+      var b = el('button', 'swatch');
+      b.type = 'button';
+      b.style.setProperty('--sw', dotColor(s.rgb));
+      b.setAttribute('aria-label', s.name);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { change({ color: s.rgb.slice() }); });
+      wrap.appendChild(b);
+    });
+    var custom = el('span', 'swatch custom');
+    custom.id = 'customWrap';
+    custom.setAttribute('aria-pressed', 'false');
+    var input = document.createElement('input');
+    input.type = 'color';
+    input.value = '#ffbe82';
+    input.setAttribute('aria-label', 'Pick another color');
+    input.addEventListener('change', function () {
+      var hex = input.value;
+      change({ color: [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)] });
+    });
+    custom.appendChild(input);
+    wrap.appendChild(custom);
+  }
+
+  function buildSounds() {
+    SOUNDS.forEach(function (s) {
+      var b = el('button', 'sound', s.name);
+      b.type = 'button';
+      b.dataset.id = s.id;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { change({ sound: s.id }); });
+      $('sounds').appendChild(b);
+    });
+  }
+
+  $('connect').addEventListener('click', function () { if (device) reconnect(); else choose(false); });
+  $('chooseAll').addEventListener('click', function () { choose(true); });
+  $('lamp').addEventListener('click', function () { if (view) change({ power: !view.power }); });
+  ['brightness', 'volume'].forEach(function (id) {
+    var slider = $(id);
+    slider.addEventListener('input', function () {
+      $(id + 'Out').textContent = slider.value + '%';
+      if (id === 'brightness' && view && view.power) $('lamp').style.setProperty('--b', Math.max(0.12, slider.value / 100));
+    });
+    slider.addEventListener('change', function () {
+      var patch = {};
+      patch[id] = Number(slider.value);
+      slider.blur();
+      change(patch);
+    });
+  });
+  $('favForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = $('favName').value.trim();
+    $('favTrouble').textContent = '';
+    if (!name) { $('favName').focus(); return; }
+    if (!lamp) return;
+    favorites.push({ name: name.slice(0, 40), color: lamp.color.slice(), brightness: lamp.brightness, sound: lamp.sound, volume: lamp.volume });
+    if (!storeFavorites()) $('favTrouble').textContent = 'This browser would not save the favorite. It will be gone when the page closes.';
+    $('favName').value = '';
+    render();
+  });
+
+  $('routineLoad').addEventListener('click', loadRoutines);
+  $('routineReload').addEventListener('click', loadRoutines);
+  $('routineAllow').addEventListener('click', function () {
+    allowChanges = true;
+    try { localStorage.setItem(ALLOW_KEY, 'yes'); } catch (e) {}
+    render();
+  });
+  $('routineAdd').addEventListener('click', function () { openRoutineForm(-1); });
+  $('routineShowDetails').addEventListener('click', function () {
+    var box = $('routineDetails');
+    box.hidden = !box.hidden;
+    $('routineShowDetails').textContent = box.hidden ? 'Show details' : 'Hide details';
+    render();
+  });
+  $('routineCancel').addEventListener('click', function () { editing = 0; routineTrouble = ''; render(); });
+  $('routineDelete').addEventListener('click', async function () {
+    if (editing > 0 && await deleteRoutine(editing)) { editing = 0; render(); }
+  });
+  $('routineForm').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var wanted;
+    try { wanted = routineFromForm(); }
+    catch (error) { routineTrouble = routineMessage(error); render(); return; }
+    if (await changeRoutine(wanted.slot, 'Saving the routine to the lamp…', routineCommands(wanted), wanted)) { editing = 0; render(); }
+  });
+
+  // Let go of the lamp when the page is put away, so the Hatch app and other remotes can reach it.
+  document.addEventListener('visibilitychange', function () {
+    clearTimeout(releaseTimer);
+    if (document.hidden) {
+      releaseTimer = setTimeout(function () {
+        if (link === 'ready' && !busy && !working && device && device.gatt.connected) {
+          away = true;
+          device.gatt.disconnect();
+        }
+      }, RELEASE_AFTER);
+    } else if (device && link === 'lost' && away) {
+      reconnect();
+    } else if (link === 'ready' && !busy && !queued) {
+      refresh();
+    }
+  });
+
+  buildSwatches();
+  buildSounds();
+  buildDays();
+  if (!navigator.bluetooth) {
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    $('connectBox').hidden = true;
+    $('unsupported').hidden = false;
+    $('status').textContent = 'This browser cannot use Bluetooth';
+    $('unsupportedText').textContent = apple
+      ? 'On an iPhone or iPad, open this page in the free Bluefy browser from the App Store.'
+      : 'Open this page in Chrome or Edge on a computer or an Android phone.';
+    if (apple && location.protocol === 'https:') {
+      $('openBluefy').href = 'bluefy://open?url=' + location.href;
+      $('openBluefy').hidden = false;
+    }
+    renderFavorites();
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
